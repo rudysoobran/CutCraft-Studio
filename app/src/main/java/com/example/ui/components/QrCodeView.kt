@@ -21,11 +21,12 @@ import com.google.zxing.qrcode.decoder.ErrorCorrectionLevel
 
 object QrCodeEncoder {
     const val DEFAULT_APK_REPO_URL = "https://github.com/rudysoobran/CutCraft-Studio"
+    const val DEFAULT_APK_RELEASES_URL = "$DEFAULT_APK_REPO_URL/releases"
 
-    fun encodeMatrix(content: String, size: Int = 0): BitMatrix {
+    fun encodeMatrix(content: String, size: Int = 0, margin: Int = 2): BitMatrix {
         val hints = mapOf(
             EncodeHintType.ERROR_CORRECTION to ErrorCorrectionLevel.M,
-            EncodeHintType.MARGIN to 1
+            EncodeHintType.MARGIN to margin
         )
         return QRCodeWriter().encode(content.trim(), BarcodeFormat.QR_CODE, size, size, hints)
     }
@@ -36,10 +37,11 @@ fun QrCodeView(
     content: String,
     modifier: Modifier = Modifier,
     foregroundColor: Color = Color(0xFF191D1B),
-    backgroundColor: Color = Color.White
+    backgroundColor: Color = Color.White,
+    margin: Int = 2
 ) {
-    val matrix = remember(content) {
-        runCatching { QrCodeEncoder.encodeMatrix(content) }.getOrNull()
+    val matrix = remember(content, margin) {
+        runCatching { QrCodeEncoder.encodeMatrix(content, margin = margin) }.getOrNull()
     }
 
     Box(

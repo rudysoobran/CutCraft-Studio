@@ -14,11 +14,13 @@ import androidx.compose.material.icons.filled.Bluetooth
 import androidx.compose.material.icons.filled.FileUpload
 import androidx.compose.material.icons.filled.GridView
 import androidx.compose.material.icons.filled.MenuBook
+import androidx.compose.material.icons.filled.QrCode2
 import androidx.compose.material.icons.outlined.AutoAwesomeMosaic
 import androidx.compose.material.icons.outlined.Bluetooth
 import androidx.compose.material.icons.outlined.FileUpload
 import androidx.compose.material.icons.outlined.GridView
 import androidx.compose.material.icons.outlined.MenuBook
+import androidx.compose.material.icons.outlined.QrCode2
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
@@ -38,6 +40,8 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavGraph.Companion.findStartDestination
@@ -50,6 +54,7 @@ import com.example.ui.screens.ImportScreen
 import com.example.ui.screens.LibraryScreen
 import com.example.ui.screens.MachineScreen
 import com.example.ui.screens.MakeItSheet
+import com.example.ui.screens.QrCodeScreen
 import com.example.ui.screens.StudioScreen
 import com.example.ui.screens.TutorialsScreen
 
@@ -66,7 +71,8 @@ private val TopDestinations = listOf(
     NavDestination("library", R.string.nav_library, Icons.Filled.GridView, Icons.Outlined.GridView, "nav_library"),
     NavDestination("import", R.string.nav_import, Icons.Filled.FileUpload, Icons.Outlined.FileUpload, "nav_import"),
     NavDestination("tutorials", R.string.nav_tutorials, Icons.Filled.MenuBook, Icons.Outlined.MenuBook, "nav_tutorials"),
-    NavDestination("machine", R.string.nav_machine, Icons.Filled.Bluetooth, Icons.Outlined.Bluetooth, "nav_machine")
+    NavDestination("machine", R.string.nav_machine, Icons.Filled.Bluetooth, Icons.Outlined.Bluetooth, "nav_machine"),
+    NavDestination("qr", R.string.nav_qr, Icons.Filled.QrCode2, Icons.Outlined.QrCode2, "nav_qr")
 )
 
 @Composable
@@ -129,7 +135,15 @@ fun CutCraftApp(viewModel: StudioViewModel = viewModel()) {
                                     contentDescription = label
                                 )
                             },
-                            label = { Text(label, maxLines = 1) },
+                            label = {
+                                Text(
+                                    text = label,
+                                    maxLines = 1,
+                                    softWrap = false,
+                                    overflow = TextOverflow.Ellipsis,
+                                    fontSize = 11.sp
+                                )
+                            },
                             modifier = Modifier.testTag(dest.testTag)
                         )
                     }
@@ -224,7 +238,13 @@ fun CutCraftApp(viewModel: StudioViewModel = viewModel()) {
                         MachineScreen(
                             bluetoothState = bluetoothState,
                             cutHistory = cutHistory,
-                            viewModel = viewModel
+                            viewModel = viewModel,
+                            onOpenQrTab = { navigateTop("qr") }
+                        )
+                    }
+                    composable("qr") {
+                        QrCodeScreen(
+                            onCopied = { viewModel.showMessage("Copied APK link to clipboard") }
                         )
                     }
                 }

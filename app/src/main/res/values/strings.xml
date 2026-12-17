@@ -1,8 +1,9 @@
 <resources>
     <string name="app_name">CutCraft Studio</string>
     <string name="nav_studio">Studio</string>
-    <string name="nav_library">SVG Library</string>
+    <string name="nav_library">Library</string>
     <string name="nav_import">Import</string>
     <string name="nav_tutorials">Tutorials</string>
     <string name="nav_machine">Machine</string>
+    <string name="nav_qr">QR Code</string>
 </resources>

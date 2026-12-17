@@ -74,6 +74,7 @@ fun MachineScreen(
     bluetoothState: BluetoothUiState,
     cutHistory: List<CutHistoryEntity>,
     viewModel: StudioViewModel,
+    onOpenQrTab: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val btManager = viewModel.bluetoothManager
@@ -282,7 +283,8 @@ fun MachineScreen(
 
             Spacer(modifier = Modifier.height(24.dp))
             ApkDownloadQrCard(
-                onCopied = { viewModel.showMessage("Copied APK link to clipboard") }
+                onCopied = { viewModel.showMessage("Copied APK link to clipboard") },
+                onOpenQrTab = onOpenQrTab
             )
 
             Spacer(modifier = Modifier.height(24.dp))
@@ -292,7 +294,8 @@ fun MachineScreen(
 
 @Composable
 private fun ApkDownloadQrCard(
-    onCopied: () -> Unit
+    onCopied: () -> Unit,
+    onOpenQrTab: () -> Unit
 ) {
     val repoUrl = QrCodeEncoder.DEFAULT_APK_REPO_URL
     val releasesUrl = "$repoUrl/releases"
@@ -392,6 +395,19 @@ private fun ApkDownloadQrCard(
                     Spacer(modifier = Modifier.width(6.dp))
                     Text("Open Link")
                 }
+            }
+
+            Spacer(modifier = Modifier.height(8.dp))
+
+            OutlinedButton(
+                onClick = onOpenQrTab,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .testTag("machine_open_qr_tab_button")
+            ) {
+                Icon(Icons.Default.QrCode2, contentDescription = null, modifier = Modifier.size(18.dp))
+                Spacer(modifier = Modifier.width(6.dp))
+                Text("Open Full-Screen QR Tab")
             }
         }
     }
