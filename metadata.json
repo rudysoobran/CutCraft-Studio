@@ -1,0 +1,6 @@
+{
+  "name": "CutCraft Studio",
+  "description": "Mobile cutting machine companion with a free SVG library, custom design importer, interactive studio canvas, step-by-step tutorials, and Bluetooth cut control.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
